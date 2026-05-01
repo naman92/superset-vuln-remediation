@@ -15,7 +15,7 @@ import urllib.request
 
 SIMULATED_ISSUES = [
     {
-        "number": 2,
+        "number": 3,
         "title": "[Security] Insecure hardcoded SECRET_KEY in Docker config",
         "body": (
             "The Docker config file `docker/pythonpath_dev/superset_config.py` "
@@ -26,7 +26,7 @@ SIMULATED_ISSUES = [
         ),
     },
     {
-        "number": 3,
+        "number": 4,
         "title": "[Config] Invalid REDIS_PORT default causes connection failures",
         "body": (
             "In `docker/pythonpath_dev/superset_config.py`, the default REDIS_PORT "
@@ -36,7 +36,7 @@ SIMULATED_ISSUES = [
         ),
     },
     {
-        "number": 4,
+        "number": 5,
         "title": "[Config] Typo in CACHE_TYPE causes cache initialization failure",
         "body": (
             "In `docker/pythonpath_dev/superset_config.py`, CACHE_TYPE is set to "
@@ -45,7 +45,7 @@ SIMULATED_ISSUES = [
         ),
     },
     {
-        "number": 5,
+        "number": 6,
         "title": "[Config] Negative CACHE_DEFAULT_TIMEOUT and invalid feature flag",
         "body": (
             "Two issues in `docker/pythonpath_dev/superset_config.py`: "

@@ -21,7 +21,7 @@ def verify_signature(payload: bytes, signature: str) -> bool:
     """Verify GitHub webhook HMAC-SHA256 signature."""
     if not settings.github_webhook_secret:
         return True  # skip verification in dev mode
-    expected = hmac.new(
+    expected = hmac.HMAC(
         settings.github_webhook_secret.encode(),
         payload,
         hashlib.sha256,
@@ -91,6 +91,7 @@ async def handle_issue_event(payload: dict) -> dict:
         issue_number=issue["number"],
         issue_title=issue["title"],
         issue_url=issue["html_url"],
+        issue_body=issue.get("body", "") or "",
         repo=repo,
     )
     task_store.add(task)
@@ -113,7 +114,7 @@ async def _create_and_monitor(task: RemediationTask) -> None:
             {
                 "number": task.issue_number,
                 "title": task.issue_title,
-                "body": _get_issue_body(task),
+                "body": task.issue_body,
             },
             task.repo,
         )
@@ -203,8 +204,3 @@ async def _poll_session(task: RemediationTask) -> None:
     task.mark_status(TaskStatus.FAILED)
 
 
-def _get_issue_body(task: RemediationTask) -> str:
-    """Fetch the issue body from the task (stored at creation time via webhook)."""
-    # The body is passed through the webhook payload
-    # For simulation, we use the issue title as context
-    return task.issue_title

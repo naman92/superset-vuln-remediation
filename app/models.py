@@ -24,6 +24,7 @@ class RemediationTask(BaseModel):
     issue_number: int
     issue_title: str
     issue_url: str
+    issue_body: str = ""
     repo: str
     status: TaskStatus = TaskStatus.PENDING
     devin_session_id: str | None = None
